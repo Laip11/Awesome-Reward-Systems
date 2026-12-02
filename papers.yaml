@@ -11,7 +11,7 @@
   - framework
   - failure-routes
   - monitor-health
-  - monitor-localization
+  - monitor-triggers
   - outlook
   primary: failure-routes
 - key: corpus230311366
@@ -42,10 +42,10 @@
   - background
   - framework
   - monitor-localization
-  - monitor-general
+  - monitor-triggers
   - adapt-joint
   - rsi-ladder
-  - rsi-collapse
+  - rsi-self-supply
   primary: rsi-ladder
 - key: pan2024feedbackhacking
   title: Feedback Loops With Language Models Drive In-Context Reward Hacking
@@ -66,8 +66,7 @@
   - background
   - framework
   - hack-general
-  - agent-risks
-  primary: agent-risks
+  primary: hack-general
 - key: wu2025metareward
   title: 'Meta-Rewarding Language Models: Self-Improving Alignment with LLM-as-a-Meta-Judge'
   venue: EMNLP
@@ -77,6 +76,7 @@
   categories:
   - background
   - rsi-ladder
+  - rsi-self-supply
   - rsi-collapse
   - rsi-anchors
   primary: rsi-ladder
@@ -100,8 +100,8 @@
   arxiv: '2410.05584'
   categories:
   - framework
-  - monitor-general
-  primary: monitor-general
+  - monitor-localization
+  primary: monitor-localization
 - key: wang2024cream
   title: 'CREAM: Consistency Regularized Self-Rewarding Language Models'
   venue: ICLR
@@ -109,8 +109,8 @@
   link: https://arxiv.org/abs/2410.12735
   arxiv: '2410.12735'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: frick2024evalrm
   title: How to Evaluate Reward Models for RLHF
   venue: arXiv
@@ -120,7 +120,6 @@
   categories:
   - framework
   - monitor-localization
-  - monitor-general
   - benchmarks
   primary: benchmarks
 - key: corpus241102337
@@ -156,8 +155,9 @@
   categories:
   - background
   - hack-general
+  - defenses
   - monitor-health
-  primary: monitor-health
+  primary: defenses
 - key: lu2025agentrewardbench
   title: 'AgentRewardBench: Evaluating Automatic Evaluations of Web Agent Trajectories'
   venue: arXiv
@@ -188,6 +188,7 @@
   - background
   - adapt-spec
   - adapt-joint
+  - adapt-acceptance
   - rsi-ladder
   - rsi-collapse
   primary: rsi-ladder
@@ -222,10 +223,10 @@
   arxiv: '2508.05004'
   categories:
   - background
-  - monitor-general
+  - monitor-localization
   - adapt-spec
   - rsi-ladder
-  primary: adapt-spec
+  primary: monitor-localization
 - key: liu2025istar
   title: Agentic Reinforcement Learning with Implicit Step Rewards
   venue: arXiv
@@ -233,8 +234,9 @@
   link: https://arxiv.org/abs/2509.19199
   arxiv: '2509.19199'
   categories:
+  - judge-probability
   - credit-assignment
-  primary: credit-assignment
+  primary: judge-probability
 - key: corpus251001367
   title: Is It Thinking or Cheating? Detecting Implicit Reward Hacking by Measuring Reasoning Effort
   venue: ICLR
@@ -251,9 +253,9 @@
   link: https://arxiv.org/abs/2510.07284
   arxiv: '2510.07284'
   categories:
-  - monitor-localization
+  - monitor-triggers
   - adapt-spec
-  primary: monitor-localization
+  primary: monitor-triggers
 - key: corpus251014253
   title: Towards Agentic Self-Learning LLMs in Search Environment
   venue: arXiv
@@ -262,8 +264,9 @@
   arxiv: '2510.14253'
   categories:
   - adapt-joint
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-acceptance
+  - adapt-eval
+  primary: adapt-joint
 - key: corpus251020270
   title: 'ImpossibleBench: Measuring LLMs'' Propensity of Exploiting Test Cases'
   venue: arXiv
@@ -309,7 +312,8 @@
   - monitor-health
   - adapt-spec
   - adapt-joint
-  primary: monitor-health
+  - adapt-acceptance
+  primary: adapt-spec
 - key: xu2026rubricarm
   title: Alternating Reinforcement Learning for Rubric-Based Reward Modeling in Non-Verifiable LLM Post-Training
   venue: arXiv
@@ -350,6 +354,7 @@
   - background
   - monitor-health
   - adapt-joint
+  - adapt-acceptance
   primary: monitor-health
 - key: corpus260221628
   title: 'RuCL: Stratified Rubric-Based Curriculum Learning for Multimodal Large Language Model Reasoning'
@@ -387,7 +392,6 @@
   arxiv: '2605.02964'
   categories:
   - hack-evidence
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: wu2026amaris
@@ -400,8 +404,9 @@
   - background
   - adapt-spec
   - adapt-joint
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-acceptance
+  - adapt-eval
+  primary: adapt-acceptance
 - key: corpus260530244
   title: Reinforcement Learning with Robust Rubric Rewards
   venue: arXiv
@@ -413,15 +418,6 @@
   - evidence-sources
   - evidence-access
   primary: evidence-sources
-- key: corpus260603810
-  title: Consistency Training Can Entrench Misalignment
-  venue: ICML
-  year: 2026
-  link: https://arxiv.org/abs/2606.03810
-  arxiv: '2606.03810'
-  categories:
-  - rsi-collapse
-  primary: rsi-collapse
 - key: tian2026arco
   title: 'ARCO: Adaptive Rubrics with Co-Evolution for Multi-Step LLM-Based Agents'
   venue: arXiv
@@ -429,7 +425,7 @@
   link: https://arxiv.org/abs/2606.21262
   arxiv: '2606.21262'
   categories:
-  - credit-aggregation
+  - credit-general
   - adapt-joint
   - rsi-ladder
   primary: adapt-joint
@@ -455,6 +451,7 @@
   categories:
   - hack-judge
   - hack-general
+  - rsi-claims
   primary: hack-judge
 - key: li2026evors
   title: 'EvoRS: On-Policy Self-Evolution of Reward Systems for Open-Ended Reinforcement Learning'
@@ -465,9 +462,10 @@
   categories:
   - background
   - adapt-joint
+  - adapt-acceptance
   - rsi-ladder
   - outlook
-  primary: rsi-ladder
+  primary: adapt-joint
 - key: corpus260919101
   title: Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations
   venue: arXiv
@@ -497,8 +495,8 @@
   - background
   - adapt-spec
   - adapt-joint
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-eval
+  primary: adapt-eval
 - key: corpus261021040
   title: Recursive Reward Improvement via Adversarial Meta-Prompt Evolution
   venue: arXiv
@@ -511,9 +509,11 @@
   - monitor-health
   - adapt-spec
   - adapt-joint
-  - adapt-practice
-  - rsi-collapse
-  primary: adapt-practice
+  - adapt-acceptance
+  - adapt-eval
+  - rsi-ladder
+  - rsi-self-supply
+  primary: adapt-eval
 - key: chen2026selfevolvingagents
   title: Are Self-Evolving Agents Continual Learners?
   venue: arXiv
@@ -550,6 +550,7 @@
   arxiv: '2607.07663'
   categories:
   - background
+  - rsi-ladder
   - rsi-collapse
   - rsi-general
   primary: rsi-collapse
@@ -616,8 +617,8 @@
   - judge-discriminative
   - judge-human
   - credit-assignment
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: judge-human
 - key: zheng2023judging
   title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
   venue: NeurIPS D&B
@@ -645,9 +646,10 @@
   arxiv: '2504.02495'
   categories:
   - background
+  - judge-generative
   - cost
   - outlook
-  primary: cost
+  primary: judge-generative
 - key: gu2024judgesurvey
   title: A Survey on LLM-as-a-Judge
   venue: arXiv
@@ -831,8 +833,8 @@
   categories:
   - background
   - credit-assignment
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-assignment
 - key: zhang2025lessons
   title: The Lessons of Developing Process Reward Models in Mathematical Reasoning
   venue: ACL Findings
@@ -858,16 +860,18 @@
   year: 2024
   link: https://proceedings.mlr.press/v235/chen24bn.html
   categories:
+  - judge-discriminative
   - defenses
-  primary: defenses
+  primary: judge-discriminative
 - key: rame2024warm
   title: 'WARM: On the Benefits of Weight Averaged Reward Models'
   venue: ICML
   year: 2024
   link: https://proceedings.mlr.press/v235/rame24a.html
   categories:
+  - judge-discriminative
   - defenses
-  primary: defenses
+  primary: judge-discriminative
 - key: wang2025cure
   title: Co-Evolving LLM Coder and Unit Tester via Reinforcement Learning
   venue: NeurIPS
@@ -884,9 +888,10 @@
   arxiv: '2504.20157'
   categories:
   - background
-  - monitor-localization
+  - monitor-triggers
   - adapt-judge
   - adapt-joint
+  - adapt-acceptance
   - rsi-ladder
   - rsi-anchors
   - outlook
@@ -924,10 +929,12 @@
   arxiv: '2307.09288'
   categories:
   - background
+  - judge-discriminative
   - judge-human
   - adapt-judge
   - adapt-joint
-  primary: judge-human
+  - adapt-acceptance
+  primary: judge-discriminative
 - key: gama2004ddm
   title: Learning with Drift Detection
   venue: Advances in Artificial Intelligence – SBIA 2004
@@ -966,7 +973,7 @@
   - background
   - hack-evidence
   - hack-general
-  - agent-risks
+  - defenses
   primary: hack-evidence
 - key: viswanathan2025checklists
   title: Checklists Are Better Than Reward Models For Aligning Language Models
@@ -986,7 +993,6 @@
   link: https://arxiv.org/abs/2510.18596
   arxiv: '2510.18596'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: mahmoud2026rubrichacking
@@ -998,6 +1004,7 @@
   categories:
   - background
   - coupled
+  - seams
   - monitor-localization
   primary: coupled
 - key: atinafu2026rewardhackingagents
@@ -1009,7 +1016,7 @@
   categories:
   - background
   - hack-evidence
-  - monitor-localization
+  - hack-general
   - benchmarks
   primary: benchmarks
 - key: shi2025mutualtaught
@@ -1041,6 +1048,7 @@
   - monitor-health
   - adapt-credit
   - adapt-joint
+  - adapt-acceptance
   primary: monitor-health
 - key: liang2026gaca
   title: Granularity-Adaptive Credit Assignment for Long-Horizon LLM Agent Reinforcement Learning
@@ -1049,9 +1057,7 @@
   link: https://arxiv.org/abs/2609.12424
   arxiv: '2609.12424'
   categories:
-  - background
   - adapt-credit
-  - adapt-joint
   primary: adapt-credit
 - key: ding2026prpo
   title: 'PRPO: Aligning Process Reward with Outcome Reward in Policy Optimization'
@@ -1061,7 +1067,6 @@
   arxiv: '2601.07182'
   categories:
   - credit-aggregation
-  - hack-credit
   primary: credit-aggregation
 - key: sullivan2025grposecretly
   title: GRPO is Secretly a Process Reward Model
@@ -1093,7 +1098,10 @@
   categories:
   - background
   - adapt-credit
-  primary: adapt-credit
+  - adapt-joint
+  - adapt-acceptance
+  - adapt-eval
+  primary: adapt-eval
 - key: wang2026openclawrl
   title: 'OpenClaw-RL: Train Any Agent Simply by Talking'
   venue: arXiv
@@ -1205,6 +1213,7 @@
   - hack-credit
   - hack-general
   - monitor-health
+  - monitor-localization
   primary: hack-credit
 - key: yazdani2026rrt
   title: Rubric Rewards from Item Response Theory
@@ -1228,6 +1237,7 @@
   - hack-credit
   - hack-general
   - monitor-health
+  - monitor-localization
   primary: credit-aggregation
 - key: tan2026papo
   title: 'PAPO: Stabilizing Rubric Integration Training via Decoupled Advantage Normalization'
@@ -1251,6 +1261,8 @@
   - hack-judge
   - hack-general
   - monitor-health
+  - monitor-localization
+  - adapt-acceptance
   primary: monitor-health
 - key: qin2026impossiblerubrics
   title: 'ImpossibleRubrics: Stress-Testing Generated Rubrics as Reward Signals'
@@ -1277,8 +1289,9 @@
   - monitor-health
   - monitor-localization
   - adapt-joint
-  - adapt-practice
-  primary: monitor-health
+  - adapt-acceptance
+  - adapt-eval
+  primary: adapt-acceptance
 - key: zhu2026coca
   title: 'CoCA: Criterion-Aware Credit Assignment for Rubric-Based Reinforcement Learning'
   venue: arXiv
@@ -1319,6 +1332,7 @@
   - judge-verifier
   - failure-routes
   - hack-judge
+  - hack-general
   primary: judge-verifier
 - key: chen2025xverify
   title: 'xVerify: Efficient Answer Verifier for Reasoning Model Evaluations'
@@ -1451,8 +1465,8 @@
   link: https://arxiv.org/abs/2609.32267
   arxiv: '2609.32267'
   categories:
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-eval
+  primary: adapt-eval
 - key: tan2025selfconfirming
   title: 'Breaking the Self-Confirming Loop: Diagnosing and Mitigating Systemic Reward Bias in Self-Rewarding RL'
   venue: arXiv
@@ -1461,8 +1475,8 @@
   arxiv: '2510.08977'
   categories:
   - background
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: zhou2023webarena
   title: 'WebArena: A Realistic Web Environment for Building Autonomous Agents'
   venue: arXiv
@@ -1506,8 +1520,8 @@
   - design-overview
   - judge-generative
   - judge-general
-  - cost
   - coupled
+  - cost
   - outlook
   primary: judge-generative
 - key: wang2025uitars2
@@ -1574,10 +1588,10 @@
   categories:
   - background
   - design-overview
+  - spec-explicit
   - evidence-access
   - judge-generative
-  - monitor-localization
-  - adapt-practice
+  - adapt-eval
   - benchmarks
   primary: benchmarks
 - key: wang2026planrewardbench
@@ -1613,8 +1627,8 @@
   - evidence-sources
   - hack-spec
   - hack-general
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-eval
+  primary: evidence-sources
 - key: yang2025zerogui
   title: 'ZeroGUI: Automating Online GUI Learning at Zero Human Cost'
   venue: arXiv
@@ -1628,7 +1642,7 @@
   - adapt-spec
   - adapt-joint
   - rsi-ladder
-  - rsi-collapse
+  - rsi-self-supply
   primary: rsi-ladder
 - key: jain2025r2egym
   title: 'R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents'
@@ -1658,8 +1672,6 @@
   arxiv: '2609.23377'
   categories:
   - framework
-  - hack-spec
-  - hack-general
   - defenses
   - monitor-health
   - outlook
@@ -1677,6 +1689,7 @@
   - judge-discriminative
   - adapt-judge
   - adapt-joint
+  - adapt-acceptance
   primary: evidence-access
 - key: yao2026bao
   title: Pushing Forward Pareto Frontiers of Proactive Agents with Behavioral Agentic Optimization
@@ -1690,7 +1703,6 @@
   - credit-aggregation
   - coupled
   - hack-spec
-  - hack-judge
   - hack-general
   primary: spec-interactive
 - key: chen2026c3
@@ -1713,8 +1725,8 @@
   arxiv: '2605.10899'
   categories:
   - design-overview
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-general
 - key: xu2025tirjudge
   title: Incentivizing Agentic Reasoning in LLM Judges via Tool-Integrated Reinforcement Learning
   venue: arXiv
@@ -1744,8 +1756,8 @@
   categories:
   - spec-interactive
   - adapt-evidence
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-eval
+  primary: spec-interactive
 - key: sun2026osreward
   title: 'OSReward: Instituting Standardized Evaluation for Cross-Platform Computer-Use Reward Models'
   venue: arXiv
@@ -1772,8 +1784,8 @@
   - evidence-access
   - judge-generative
   - judge-general
-  - cost
   - coupled
+  - cost
   - outlook
   primary: evidence-access
 - key: zhu2026deeprubric
@@ -1820,11 +1832,13 @@
   - background
   - hack-evidence
   - hack-general
+  - defenses
   - monitor-health
+  - monitor-localization
   - adapt-evidence
   - adapt-joint
-  - adapt-practice
-  primary: monitor-health
+  - adapt-eval
+  primary: hack-evidence
 - key: dong2026misscore
   title: How Benchmarks Mis-Score Computer-Use Agents
   venue: arXiv
@@ -1871,8 +1885,12 @@
   arxiv: '2610.35193'
   categories:
   - background
+  - rsi-ladder
+  - rsi-self-supply
+  - rsi-claims
+  - rsi-anchors
   - rsi-general
-  primary: rsi-general
+  primary: rsi-self-supply
 - key: zhang2025dgm
   title: 'Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents'
   venue: arXiv
@@ -1903,6 +1921,7 @@
   categories:
   - background
   - credit-aggregation
+  - defenses
   primary: credit-aggregation
 - key: wang2024voyager
   title: 'Voyager: An Open-Ended Embodied Agent with Large Language Models'
@@ -1975,6 +1994,7 @@
   - background
   - hack-credit
   - hack-general
+  - monitor-localization
   - adapt-credit
   primary: hack-credit
 - key: hong2025cooper
@@ -1988,8 +2008,8 @@
   - framework
   - adapt-judge
   - adapt-joint
-  - adapt-practice
-  primary: adapt-judge
+  - adapt-acceptance
+  primary: adapt-acceptance
 - key: liu2025spark
   title: 'SPARK: Synergistic Policy And Reward Co-Evolving Framework'
   venue: arXiv
@@ -1998,9 +2018,9 @@
   arxiv: '2509.22624'
   categories:
   - background
-  - adapt-practice
-  - rsi-collapse
-  primary: adapt-practice
+  - adapt-acceptance
+  - rsi-self-supply
+  primary: adapt-acceptance
 - key: batjargal2026sparkcode
   title: 'Co-Evolving Policy and Reward for Code Generation: A Mechanistic Study of Single-Adapter Drift'
   venue: arXiv
@@ -2010,9 +2030,10 @@
   categories:
   - background
   - hack-general
-  - adapt-practice
-  - rsi-collapse
-  primary: adapt-practice
+  - adapt-eval
+  - rsi-self-supply
+  - rsi-claims
+  primary: adapt-eval
 - key: li2026evolm
   title: 'EvoLM: Self-Evolving Language Models through Co-Evolved Discriminative Rubrics'
   venue: arXiv
@@ -2020,8 +2041,8 @@
   link: https://arxiv.org/abs/2605.03871
   arxiv: '2605.03871'
   categories:
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-acceptance
+  primary: adapt-acceptance
 - key: wang2026harnessrl
   title: 'HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL'
   venue: arXiv
@@ -2031,9 +2052,11 @@
   categories:
   - background
   - monitor-localization
+  - adapt-spec
   - adapt-joint
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-acceptance
+  - adapt-eval
+  primary: adapt-acceptance
 - key: yang2025qwen3
   title: Qwen3 Technical Report
   venue: arXiv
@@ -2052,7 +2075,7 @@
   arxiv: '2507.20534'
   categories:
   - adapt-judge
-  - adapt-practice
+  - adapt-acceptance
   primary: adapt-judge
 - key: minimax2025m1
   title: 'MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention'
@@ -2063,9 +2086,10 @@
   categories:
   - background
   - framework
-  - monitor-localization
+  - monitor-triggers
   - adapt-judge
-  primary: monitor-localization
+  - adapt-joint
+  primary: monitor-triggers
 - key: mu2024rbr
   title: Rule Based Rewards for Language Model Safety
   venue: NeurIPS
@@ -2089,8 +2113,10 @@
   - framework
   - hack-general
   - monitor-health
+  - rsi-self-supply
   - rsi-collapse
-  primary: rsi-collapse
+  - rsi-claims
+  primary: rsi-self-supply
 - key: gorbett2026crossent
   title: Label-Free Reinforcement Learning via Cross-Model Entropy
   venue: arXiv
@@ -2098,8 +2124,8 @@
   link: https://arxiv.org/abs/2605.29009
   arxiv: '2605.29009'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: zhang2026corewarding
   title: 'Co-rewarding: Stable Self-supervised RL for Eliciting Reasoning in Large Language Models'
   venue: ICLR
@@ -2107,8 +2133,8 @@
   link: https://arxiv.org/abs/2508.00410
   arxiv: '2508.00410'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: gao2025selfevolvingsurvey
   title: 'A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence'
   venue: arXiv
@@ -2137,6 +2163,7 @@
   - background
   - framework
   - spec-explicit
+  - hack-spec
   - hack-general
   - monitor-localization
   primary: spec-explicit
@@ -2148,7 +2175,6 @@
   arxiv: '2510.07743'
   categories:
   - spec-rubric
-  - monitor-localization
   primary: spec-rubric
   note: implemented in rewardkit (`rubric_generator`, `rubric_judge`)
 - key: li2026ares
@@ -2188,8 +2214,8 @@
   link: https://arxiv.org/abs/2605.17291
   arxiv: '2605.17291'
   categories:
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-general
 - key: chen2025judgelrm
   title: 'JudgeLRM: Large Reasoning Models as a Judge'
   venue: arXiv
@@ -2266,9 +2292,9 @@
   arxiv: '2510.14943'
   categories:
   - background
-  - judge-probability
   - cost
-  primary: judge-probability
+  - rsi-self-supply
+  primary: cost
 - key: yu2025rlpr
   title: 'RLPR: Extrapolating RLVR to General Domains without Verifiers'
   venue: arXiv
@@ -2278,15 +2304,6 @@
   categories:
   - judge-probability
   - judge-general
-  primary: judge-probability
-- key: lin2026opdvr
-  title: On-policy Distillation with Verifiable Reward
-  venue: arXiv
-  year: 2026
-  link: https://arxiv.org/abs/2608.24696
-  arxiv: '2608.24696'
-  categories:
-  - judge-probability
   primary: judge-probability
 - key: yu2025criticrm
   title: Self-Generated Critiques Boost Reward Modeling for Language Models
@@ -2350,8 +2367,8 @@
   link: https://arxiv.org/abs/2503.18665
   arxiv: '2503.18665'
   categories:
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-general
 - key: chen2026vetta
   title: 'VETTA: Coordinating Turn- and Token-Level Credit Assignment for Multi-Turn LLM Agents'
   venue: arXiv
@@ -2395,8 +2412,8 @@
   link: https://arxiv.org/abs/2502.10325
   arxiv: '2502.10325'
   categories:
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-general
 - key: corpus260520061
   title: 'Rewarding Beliefs, Not Actions: Consistency-Guided Credit Assignment for Long-Horizon Agents'
   venue: arXiv
@@ -2414,7 +2431,6 @@
   arxiv: '2604.15149'
   categories:
   - hack-spec
-  - hack-judge
   - hack-general
   primary: hack-spec
 - key: wang2026rubrichacking
@@ -2428,24 +2444,6 @@
   - hack-judge
   - hack-general
   primary: hack-judge
-- key: lu2024aiscientist
-  title: 'The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery'
-  venue: arXiv
-  year: 2024
-  link: https://arxiv.org/abs/2408.06292
-  arxiv: '2408.06292'
-  categories:
-  - hack-evidence
-  primary: hack-evidence
-- key: zelikman2023stop
-  title: 'Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation'
-  venue: arXiv
-  year: 2023
-  link: https://arxiv.org/abs/2310.02304
-  arxiv: '2310.02304'
-  categories:
-  - hack-evidence
-  primary: hack-evidence
 - key: shyama2026baitbench
   title: 'BAITBENCH: Measuring Agent Reward Hacking with Optional Shortcuts Planted in ML Tasks'
   venue: arXiv
@@ -2453,9 +2451,7 @@
   link: https://arxiv.org/abs/2608.30724
   arxiv: '2608.30724'
   categories:
-  - hack-evidence
   - hack-general
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: corpus251121654
@@ -2469,7 +2465,6 @@
   - hack-spec
   - hack-evidence
   - hack-general
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: sharma2023sycophancy
@@ -2488,8 +2483,8 @@
   link: https://arxiv.org/abs/2503.03746
   arxiv: '2503.03746'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: wang2025temporalselfreward
   title: 'Temporal Self-Rewarding Language Models: Decoupling Chosen-Rejected via Past-Future'
   venue: arXiv
@@ -2497,8 +2492,8 @@
   link: https://arxiv.org/abs/2508.06026
   arxiv: '2508.06026'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: corpus260403098
   title: Co-Evolution of Policy and Internal Reward for Language Agents
   venue: arXiv
@@ -2598,7 +2593,6 @@
   link: https://arxiv.org/abs/2506.21252
   arxiv: '2506.21252'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: sadhuka2025evaluator
@@ -2620,8 +2614,9 @@
   - background
   - failure-routes
   - monitor-health
-  - adapt-spec
+  - adapt-credit
   - adapt-joint
+  - adapt-acceptance
   primary: failure-routes
 - key: wan2026dsdr
   title: 'DSDR: Dual-Scale Diversity Regularization for Exploration in LLM Reasoning'
@@ -2643,6 +2638,7 @@
   - cost
   - failure-routes
   - monitor-health
+  - adapt-acceptance
   primary: cost
 - key: song2025outcomeexplore
   title: Outcome-based Exploration for LLM Reasoning
@@ -2821,8 +2817,7 @@
   categories:
   - background
   - framework
-  - agent-risks
-  primary: agent-risks
+  primary: background
 - key: wang2025otc
   title: Acting Less is Reasoning More! Teaching Model to Act Efficiently
   venue: arXiv
@@ -2872,9 +2867,9 @@
   arxiv: '2511.02303'
   categories:
   - background
+  - hack-credit
   - hack-general
-  - agent-risks
-  primary: agent-risks
+  primary: hack-credit
 - key: lumer2026promptoverfit
   title: 'Reflective Prompt Optimization of a Deep-Research Agent: A Topic-Disjoint, Multi-Seed Protocol for Measuring Transferable Gains and Prompt-Level Overfitting'
   venue: arXiv
@@ -2884,7 +2879,6 @@
   categories:
   - background
   - failure-routes
-  - hack-general
   - seams
   primary: failure-routes
 - key: wang2026rrc
@@ -2904,6 +2898,7 @@
   arxiv: '2603.01571'
   categories:
   - judge-generative
+  - cost
   primary: judge-generative
 - key: hu2025openrm
   title: 'OpenReward: Learning to Reward Long-form Agentic Tasks via Reinforcement Learning'
@@ -2920,9 +2915,8 @@
   year: 2026
   link: https://arxiv.org/abs/2606.01672
   arxiv: '2606.01672'
-  categories:
-  - rsi-ladder
-  primary: rsi-ladder
+  categories: []
+  primary: null
 - key: wang2026dynamicrubric
   title: Co-Evolving LLM Evaluators and Policies via DynamicRubric
   venue: arXiv
@@ -2966,8 +2960,8 @@
   link: https://arxiv.org/abs/2606.04145
   arxiv: '2606.04145'
   categories:
-  - monitor-localization
-  primary: monitor-localization
+  - monitor-triggers
+  primary: monitor-triggers
 - key: beigi2026ir3
   title: 'IR$^3$: Contrastive Inverse Reinforcement Learning for Interpretable Detection and Mitigation of Reward Hacking'
   venue: arXiv
@@ -3048,8 +3042,8 @@
   link: https://arxiv.org/abs/2506.10947
   arxiv: '2506.10947'
   categories:
-  - adapt-practice
-  primary: adapt-practice
+  - adapt-eval
+  primary: adapt-eval
 - key: huang2025rubricanchors
   title: Reinforcement Learning with Rubric Anchors
   venue: arXiv
@@ -3115,8 +3109,8 @@
   link: https://arxiv.org/abs/2505.15277
   arxiv: '2505.15277'
   categories:
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-general
 - key: wanyan2025guicritic
   title: 'Look Before You Leap: A GUI-Critic-R1 Model for Pre-Operative Error Diagnosis in GUI Automation'
   venue: arXiv
@@ -3124,8 +3118,8 @@
   link: https://arxiv.org/abs/2506.04614
   arxiv: '2506.04614'
   categories:
-  - credit-aggregation
-  primary: credit-aggregation
+  - credit-general
+  primary: credit-general
 - key: zheng2024processbench
   title: 'ProcessBench: Identifying Process Errors in Mathematical Reasoning'
   venue: arXiv
@@ -3173,8 +3167,9 @@
   arxiv: '2310.02743'
   categories:
   - background
+  - judge-discriminative
   - defenses
-  primary: defenses
+  primary: judge-discriminative
 - key: zhou2025selfchallenging
   title: Self-Challenging Language Model Agents
   venue: arXiv
@@ -3317,7 +3312,6 @@
   categories:
   - background
   - defenses
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: abahana2026taxonomy
@@ -3365,8 +3359,8 @@
   link: https://arxiv.org/abs/2603.17775
   arxiv: '2603.17775'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: wu2026stv
   title: Self-Trained Verification for Training- and Test-Time Self-Improvement
   venue: arXiv
@@ -3375,8 +3369,9 @@
   arxiv: '2605.30290'
   categories:
   - background
+  - rsi-self-supply
   - rsi-collapse
-  primary: rsi-collapse
+  primary: rsi-self-supply
 - key: huang2026gzero
   title: 'G-Zero: Self-Play for Open-Ended Generation from Zero Data'
   venue: arXiv
@@ -3474,7 +3469,6 @@
   link: ''
   categories:
   - background
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: haldar2025roulette
@@ -3486,6 +3480,7 @@
   - framework
   - failure-routes
   - monitor-health
+  - adapt-acceptance
   primary: monitor-health
 - key: openai2024sweverified
   title: Introducing SWE-bench Verified
@@ -3505,6 +3500,7 @@
   arxiv: '2610.33512'
   categories:
   - credit-aggregation
+  - hack-credit
   - hack-general
   primary: credit-aggregation
 - key: li2026wrongsameway
@@ -3526,6 +3522,7 @@
   - background
   - monitor-health
   - monitor-localization
+  - adapt-acceptance
   - benchmarks
   primary: benchmarks
 - key: zhu2026lvrl
@@ -3545,10 +3542,10 @@
   arxiv: '2610.38566'
   categories:
   - background
+  - monitor-localization
   - adapt-spec
   - adapt-joint
-  - adapt-practice
-  primary: adapt-spec
+  primary: monitor-localization
 - key: feng2026rewardengine
   title: 'Reward Engine: Reward-Centric Self-Evolution for Open-Ended Tool Agents'
   venue: arXiv
@@ -3577,9 +3574,10 @@
   categories:
   - background
   - cost
+  - defenses
+  - monitor-localization
   - adapt-judge
-  - adapt-joint
-  - adapt-practice
+  - adapt-acceptance
   primary: cost
 - key: fischl2026goingbadly
   title: 'Breaking Bad: "Going Badly" Activations Drive Reward Hacking'
@@ -3598,8 +3596,10 @@
   arxiv: '2610.16523'
   categories:
   - background
+  - adapt-evidence
   - adapt-joint
-  - adapt-practice
+  - adapt-acceptance
+  - adapt-eval
   primary: adapt-joint
 - key: gui2026codingcheating
   title: Coding or Cheating? An Investigation of Frontier Coding LLMs
@@ -3618,7 +3618,6 @@
   link: https://arxiv.org/abs/2611.10156
   arxiv: '2611.10156'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: oikonomou2026evidenceview
@@ -3638,6 +3637,7 @@
   link: https://arxiv.org/abs/2611.06543
   arxiv: '2611.06543'
   categories:
+  - background
   - adapt-credit
   - adapt-joint
   primary: adapt-credit
@@ -3649,8 +3649,8 @@
   arxiv: '2606.21090'
   categories:
   - background
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: guo2026selfauthored
   title: Self-Authored Verification Is Unreliable in Heuristic Self-Improving Agents
   venue: arXiv
@@ -3659,8 +3659,8 @@
   arxiv: '2607.24300'
   categories:
   - background
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: iacob2026redqueen
   title: 'The Red Queen Gödel Machine: Co-Evolving Agents and Their Evaluators'
   venue: arXiv
@@ -3668,8 +3668,8 @@
   link: https://arxiv.org/abs/2606.26294
   arxiv: '2606.26294'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: wang2026harnesstampering
   title: Auditing Harness Tampering in Self-Improving Agents
   venue: arXiv
@@ -3678,8 +3678,8 @@
   arxiv: '2609.00069'
   categories:
   - background
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: lin2026selfevolvingsafety
   title: 'Safety in Self-Evolving LLM Agent Systems: Threats, Amplification, and Case Studies'
   venue: arXiv
@@ -3687,8 +3687,8 @@
   link: https://arxiv.org/abs/2606.23075
   arxiv: '2606.23075'
   categories:
-  - rsi-collapse
-  primary: rsi-collapse
+  - rsi-self-supply
+  primary: rsi-self-supply
 - key: lee2026mass
   title: Recursive Self-Improvement through Multi-Agent Self-Supervision
   venue: arXiv
@@ -3714,7 +3714,6 @@
   link: https://arxiv.org/abs/2601.12294
   arxiv: '2601.12294'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: fan2026agentprocessbench
@@ -3816,7 +3815,6 @@
   link: https://arxiv.org/abs/2410.16184
   arxiv: '2410.16184'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: song2025prmbench
@@ -3826,7 +3824,6 @@
   link: https://arxiv.org/abs/2501.03124
   arxiv: '2501.03124'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: li2024vlrewardbench
@@ -3836,7 +3833,6 @@
   link: https://arxiv.org/abs/2411.17451
   arxiv: '2411.17451'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: yasunaga2025mmrewardbench
@@ -3846,7 +3842,6 @@
   link: https://arxiv.org/abs/2502.14191
   arxiv: '2502.14191'
   categories:
-  - monitor-localization
   - benchmarks
   primary: benchmarks
 - key: zhao2026pivotrl
@@ -3868,7 +3863,7 @@
   categories:
   - background
   - agent-risks
-  - adapt-practice
+  - adapt-acceptance
   primary: agent-risks
 - key: wahi2026substrates
   title: 'Optimizing the Score, Losing Sight of the Task: Reward Hacking Across Weights, Selection, and Prompts'
@@ -3888,16 +3883,7 @@
   categories:
   - background
   - agent-risks
-  - adapt-practice
-  primary: agent-risks
-- key: zhang2026librarydrift
-  title: 'Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries'
-  venue: arXiv
-  year: 2026
-  link: https://arxiv.org/abs/2605.19576
-  arxiv: '2605.19576'
-  categories:
-  - agent-risks
+  - adapt-acceptance
   primary: agent-risks
 - key: yu2026rsebench
   title: 'When Non-Adversarial Noise Hurts Learning: Benchmarking Skill Self-Evolution in Agents'
@@ -3952,6 +3938,245 @@
   categories:
   - evidence-sources
   primary: evidence-sources
+- key: lin2024dpoimplicit
+  title: On the Limited Generalization Capability of the Implicit Reward Model Induced by Direct Preference Optimization
+  venue: ACL Findings
+  year: 2024
+  link: https://doi.org/10.18653/v1/2024.findings-emnlp.940
+  categories:
+  - judge-probability
+  primary: judge-probability
+- key: xue2026egrm
+  title: 'Reason Only When Needed: Efficient Generative Reward Modeling via Model-Internal Uncertainty'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2604.10072
+  arxiv: '2604.10072'
+  categories:
+  - cost
+  primary: cost
+- key: lu2024aiscientist
+  title: 'The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery'
+  venue: arXiv
+  year: 2024
+  link: https://arxiv.org/abs/2408.06292
+  arxiv: '2408.06292'
+  categories:
+  - hack-evidence
+  - rsi-ladder
+  primary: hack-evidence
+- key: zelikman2023stop
+  title: 'Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation'
+  venue: COLM
+  year: 2024
+  link: https://arxiv.org/abs/2310.02304
+  arxiv: '2310.02304'
+  categories:
+  - hack-evidence
+  primary: hack-evidence
+- key: zhang2026librarydrift
+  title: 'Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2605.19576
+  arxiv: '2605.19576'
+  categories:
+  - agent-risks
+  primary: agent-risks
+- key: bodhwani2026gauge
+  title: 'GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents'
+  venue: EMNLP
+  year: 2026
+  link: https://arxiv.org/abs/2609.12191
+  arxiv: '2609.12191'
+  categories:
+  - seams
+  primary: seams
+- key: zhao2025onetoken
+  title: One Token to Fool LLM-as-a-Judge
+  venue: arXiv
+  year: 2025
+  link: https://arxiv.org/abs/2507.08794
+  arxiv: '2507.08794'
+  categories:
+  - hack-judge
+  - hack-general
+  primary: hack-judge
+- key: hwang2025trickgrader
+  title: Can You Trick the Grader? Adversarial Persuasion of LLM Judges
+  venue: arXiv
+  year: 2025
+  link: https://arxiv.org/abs/2508.07805
+  arxiv: '2508.07805'
+  categories:
+  - hack-judge
+  - hack-general
+  primary: hack-judge
+- key: houlamy2026splitbench
+  title: Who Grades the Agent? Privilege Separation for Coding-Agent Benchmarks
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2611.27860
+  arxiv: '2611.27860'
+  categories:
+  - defenses
+  primary: defenses
+- key: ren2026selfimprovements
+  title: 'Self-Improvements in Modern Agentic Systems: A Survey'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2607.13104
+  arxiv: '2607.13104'
+  categories:
+  - rsi-general
+  primary: rsi-general
+- key: chen2026auditingrsi
+  title: 'Auditing the Product, Not the Recursion: The Evaluation Evidence Behind Recursive Self-Improvement Claims'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2610.27610
+  arxiv: '2610.27610'
+  categories:
+  - rsi-claims
+  primary: rsi-claims
+- key: kim2026experiencehandoff
+  title: Experience-Handoff Reinforcement Learning for Recursive Self-Improvement
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2611.16409
+  arxiv: '2611.16409'
+  categories:
+  - rsi-ladder
+  primary: rsi-ladder
+- key: huang2026rsiarena
+  title: 'RSI Arena: Towards Recursive Self-Improvement with Human Feedback'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2610.33624
+  arxiv: '2610.33624'
+  categories:
+  - rsi-ladder
+  - rsi-claims
+  - rsi-anchors
+  primary: rsi-ladder
+- key: zhu2026recursa
+  title: 'Recursa: Toward Recursively Self-Improving Foundation Model Systems'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2611.04035
+  arxiv: '2611.04035'
+  categories: []
+  primary: null
+- key: yang2026terminalrsi
+  title: 'Terminal-RSI: Recursive Self-Improving Terminal Agents via Recursive Self-Rewrite and Policy-Refine'
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2610.22192
+  arxiv: '2610.22192'
+  categories:
+  - rsi-collapse
+  primary: rsi-collapse
+- key: schmidhuber2003godel
+  title: 'Gödel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements'
+  venue: arXiv
+  year: 2003
+  link: https://arxiv.org/abs/cs/0309048
+  categories:
+  - rsi-ladder
+  - rsi-anchors
+  primary: rsi-ladder
+- key: yin2024godelagent
+  title: 'Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement'
+  venue: arXiv
+  year: 2024
+  link: https://arxiv.org/abs/2410.04444
+  arxiv: '2410.04444'
+  categories:
+  - rsi-ladder
+  primary: rsi-ladder
+- key: huang2024cannotselfcorrect
+  title: Large Language Models Cannot Self-Correct Reasoning Yet
+  venue: ICLR
+  year: 2024
+  link: ''
+  categories:
+  - rsi-self-supply
+  primary: rsi-self-supply
+- key: shumailov2024collapse
+  title: AI Models Collapse When Trained on Recursively Generated Data
+  venue: Nature
+  year: 2024
+  link: ''
+  categories:
+  - rsi-self-supply
+  primary: rsi-self-supply
+- key: romeraparedes2024funsearch
+  title: Mathematical Discoveries from Program Search with Large Language Models
+  venue: Nature
+  year: 2024
+  link: ''
+  categories:
+  - rsi-ladder
+  - rsi-collapse
+  primary: rsi-ladder
+- key: novikov2025alphaevolve
+  title: 'AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery'
+  venue: arXiv
+  year: 2025
+  link: https://arxiv.org/abs/2506.13131
+  arxiv: '2506.13131'
+  categories:
+  - rsi-ladder
+  - rsi-collapse
+  primary: rsi-ladder
+- key: zhang2026hyperagents
+  title: Hyperagents
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2603.19461
+  arxiv: '2603.19461'
+  categories:
+  - rsi-ladder
+  - rsi-claims
+  - rsi-anchors
+  primary: rsi-ladder
+- key: wang2025hgm
+  title: 'Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine'
+  venue: ICLR
+  year: 2026
+  link: https://arxiv.org/abs/2510.21614
+  arxiv: '2510.21614'
+  categories:
+  - rsi-ladder
+  primary: rsi-ladder
+- key: tan2026metarsi
+  title: A Meta-Recursive Self-Improving System for Recursive Self-Improving Systems Themselves
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2609.06396
+  arxiv: '2609.06396'
+  categories:
+  - rsi-collapse
+  - rsi-anchors
+  primary: rsi-collapse
+- key: corpus260603810
+  title: Consistency Training Can Entrench Misalignment
+  venue: ICML
+  year: 2026
+  link: https://arxiv.org/abs/2606.03810
+  arxiv: '2606.03810'
+  categories:
+  - rsi-collapse
+  primary: rsi-collapse
+- key: lin2026opdvr
+  title: On-policy Distillation with Verifiable Reward
+  venue: arXiv
+  year: 2026
+  link: https://arxiv.org/abs/2608.24696
+  arxiv: '2608.24696'
+  categories:
+  - judge-probability
+  primary: judge-probability
 - key: zelikman2022star
   title: 'STaR: Bootstrapping Reasoning With Reasoning'
   venue: NeurIPS

@@ -7,6 +7,7 @@
 # Put specific rules before the fallback rule for the same file.
 #
 # render.py uses `groups` (in order) for the README layout. A group may carry a
+# `blurb` (one or two sentences shown under its heading) and a
 # `figure` ({src, alt, caption}) shown under its heading; images in figures/ are
 # exported from the survey's SVGs by scripts/export_figures.py.
 
@@ -14,44 +15,66 @@ groups:
   - id: background
     title: Background and Related Surveys
     survey: "§1"
+    blurb: >-
+      Surveys of reward models, LLM judges, rubrics, process rewards, reward hacking, and self-evolving agents. Most treat the reward as a single scorer, or begin where feedback is already self-supplied.
   - id: framework
     title: Framework and Requirements
     survey: "§2"
+    blurb: >-
+      How an agent interacts, the implicit objective its reward stands in for, and the consumers that use the reward: RL, reward-ranked fine-tuning, and prompt, skill, and artifact evolution.
   - id: specification
     title: "Specification (S): What Counts as Success"
-    survey: "§3.1"
+    survey: "§3.2"
+    blurb: >-
+      Turning the intended objective into criteria an evaluator can apply: exact checks, rubrics, preferences, or simulated users. Each form trades reach against auditability.
   - id: evidence
     title: "Evidence (E): What the Judge Gets to See"
-    survey: "§3.2"
+    survey: "§3.3"
+    blurb: >-
+      What the judge actually observes: transcripts, environment state, or active probes. Evidence is more faithful when the agent controls less of it.
   - id: judgment
     title: "Judgment (J): Who Decides"
-    survey: "§3.3"
-  - id: credit
-    title: "Credit Assignment and Aggregation (C)"
     survey: "§3.4"
+    blurb: >-
+      Programs, reward models, LLM judges, implicit rewards, and people compare the evidence with the criteria. Each form errs in its own way, and judgment is where most of the compute goes.
+  - id: credit
+    title: "Reward Mapping (M): Matching Verdicts to Learning Units"
+    survey: "§3.5"
+    blurb: >-
+      Turning verdicts into the reward each learning unit receives: distributing a coarse verdict over steps, turns, or agents, and aggregating many verdicts into one signal.
   - id: cost-coupling
-    title: Cost and Coupled Designs
-    survey: "§3, §3.5, §3.6"
+    title: Coupling and Cost
+    survey: "§3, §3.1, §3.6"
+    blurb: >-
+      Why separate the components: coupling makes open-ended tasks rewardable but hides which component failed. Where evaluation cost concentrates as judges become agentic.
   - id: failure
     title: Failure Under Optimization
     survey: "§4"
+    blurb: >-
+      Under optimization a fixed reward fails in two ways: policies actively exploit each component and the seams between them, or passively outgrow its contrast and coverage. Static defenses shrink the hackable set but do not empty it.
   - id: monitoring
     title: Monitoring and Localization
     survey: "§5.1, App. C"
+    blurb: >-
+      Runtime health indicators for each signal requirement, localizing a fault to one component, and deciding when to update. Monitoring needs references the policy does not control.
   - id: adaptation
     title: Co-evolution and Anchored Adaptation
-    survey: "§5.2–5.3"
+    survey: "§5.2–5.4"
+    blurb: >-
+      Revising specification, evidence, judgment, and reward mapping during training, and deciding which revisions to accept. Across 27 adaptive methods, revisions concentrate on specification and judgment, rarely touch evidence, and are mostly accepted without an independent test.
     figure:
       src: figures/coevolution-illustration.jpg
       alt: Co-evolution of the policy and the reward system over three rounds, with a fixed anchor
       caption: >-
         Co-evolution under anchored adaptation. Over rounds of the outer loop the reward system is
-        revised alongside the policy: the specification sharpens, evidence and judgment become finer, and credit
-        moves to finer units. The anchor does not move: it supplies the monitoring reference and the acceptance
+        revised alongside the policy: the specification sharpens, evidence and judgment become finer, and reward
+        mapping moves to finer units. The anchor does not move: it supplies the monitoring reference and the acceptance
         evidence, so the reward follows the policy without drifting with it.
   - id: rsi
     title: Recursive Self-Improvement
     survey: "§6"
+    blurb: >-
+      When the agent supplies its own checks, verdicts, and reward updates, reward errors couple with the policy, compound across iterations, and fall within its own authority. What must stay outside the loop.
     figure:
       src: figures/rsi-illustration.jpg
       alt: Unanchored versus anchored self-improvement of an agent that supplies its own reward
@@ -62,9 +85,13 @@ groups:
   - id: benchmarks
     title: Benchmarks for Reward Systems
     survey: "App. B"
+    blurb: >-
+      Benchmarks and audits organized by the component they evaluate: agent-benchmark checks, reward-hacking propensity, evidence, reward models, judges, process rewards, and user simulators.
   - id: outlook
     title: Open Challenges
     survey: "§7"
+    blurb: >-
+      Four open challenges, all about sustaining external anchors at a cost that learning can justify.
 
 categories:
   # §1
@@ -88,43 +115,51 @@ categories:
   - {id: judge-verifier, group: judgment, title: Rule-based and model-based verifiers, file: 03c-judgment, heading: "Verifiers"}
   - {id: judge-discriminative, group: judgment, title: Discriminative reward models, file: 03c-judgment, heading: "Discriminative"}
   - {id: judge-generative, group: judgment, title: "Generative, reasoning, agentic, and multi-agent judges", file: 03c-judgment, heading: "Generative Judges"}
-  - {id: judge-probability, group: judgment, title: Probability-based and self judgment, file: 03c-judgment, heading: "Probability-Based"}
+  - {id: judge-probability, group: judgment, title: Implicit rewards (judgment read from probabilities), file: 03c-judgment, heading: "Implicit Rewards"}
   - {id: judge-human, group: judgment, title: Human judgment, file: 03c-judgment, heading: "Human Judgment"}
   - {id: judge-general, group: judgment, title: Judgment (general), file: 03c-judgment}
-  # §3.4
-  - {id: credit-assignment, group: credit, title: "Credit assignment (process rewards, step and agent credit)", file: 03d-credit, heading: "Credit Assignment:"}
+  # §3.5
+  - {id: credit-assignment, group: credit, title: "Distribution to finer units (process rewards, step and agent credit)", file: 03d-credit, heading: "Distribution:"}
   - {id: credit-aggregation, group: credit, title: Aggregation, file: 03d-credit, heading: "Aggregation"}
-  - {id: credit-general, group: credit, title: Credit (general), file: 03d-credit}
-  # §3.5, §3.6
+  - {id: credit-general, group: credit, title: Reward mapping (general), file: 03d-credit}
+  # §3.1, §3.6
+  - {id: coupled, group: cost-coupling, title: Coupling and localization, file: 03e-coupled}
   - {id: cost, group: cost-coupling, title: Cost and throughput, file: 03f-cost}
-  - {id: coupled, group: cost-coupling, title: Coupled designs, file: 03e-coupled}
   # §4
   - {id: failure-routes, group: failure, title: Exploitation and degradation, file: 04-failure, heading: "Two Routes"}
-  - {id: hack-spec, group: failure, title: Specification gaming, file: 04-failure, heading: "Specification Gaming"}
-  - {id: hack-evidence, group: failure, title: Evidence tampering, file: 04-failure, heading: "Evidence Tampering"}
-  - {id: hack-judge, group: failure, title: Judgment exploitation, file: 04-failure, heading: "Judgment Exploitation"}
-  - {id: hack-credit, group: failure, title: Credit and aggregation exploits, file: 04-failure, heading: "Credit and Aggregation Exploits"}
+  - {id: hack-spec, group: failure, title: Specification gaming, file: 04-failure, heading: "Satisfying the Letter"}
+  - {id: hack-evidence, group: failure, title: Evidence tampering, file: 04-failure, heading: "Changing What the Judge Sees"}
+  - {id: hack-judge, group: failure, title: Judgment exploitation, file: 04-failure, heading: "Searching for the Evaluator"}
+  - {id: hack-credit, group: failure, title: "Reward-mapping exploits (rewarding the wrong units)", file: 04-failure, heading: "Rewarding the Wrong Units"}
   - {id: hack-general, group: failure, title: Reward hacking (general), file: 04-failure, heading: "Reward Hacking, Component"}
   - {id: seams, group: failure, title: Failures at the seams, file: 04-failure, heading: "Seams"}
   - {id: agent-risks, group: failure, title: Risks specific to agents, file: 04-failure, heading: "Risks Specific to Agents"}
   - {id: defenses, group: failure, title: Static defenses, file: 04-failure, heading: "Static Defenses"}
   - {id: failure-general, group: failure, title: Failure (general), file: 04-failure}
-  # §5
-  - {id: monitor-health, group: monitoring, title: Health indicators, file: 05-loop, heading: "Health Indicators"}
-  - {id: monitor-localization, group: monitoring, title: Localization and component benchmarks, file: 05-loop, heading: "Localization"}
-  - {id: monitor-general, group: monitoring, title: Monitoring (general), file: 05-loop, heading: "Monitoring:"}
+  # §5.1
+  - {id: monitor-health, group: monitoring, title: Runtime health indicators, file: 05-loop, heading: "Health Indicators"}
+  - {id: monitor-localization, group: monitoring, title: Component-level fault localization, file: 05-loop, heading: "Fault Localization"}
+  - {id: monitor-triggers, group: monitoring, title: Update triggers and conservative interventions, file: 05-loop, heading: "Update Triggers"}
   # Appendix C collects the health indicators of §5.1 by requirement
-  - {id: monitor-health, group: monitoring, title: Health indicators, file: C-signals}
-  - {id: adapt-spec, group: adaptation, title: Specification evolution, file: 05-loop, heading: "Specification Evolution"}
+  - {id: monitor-health, group: monitoring, title: Runtime health indicators, file: C-signals}
+  # §5.2
+  - {id: adapt-spec, group: adaptation, title: Specification adaptation, file: 05-loop, heading: "Specification Adaptation"}
   - {id: adapt-evidence, group: adaptation, title: Evidence expansion, file: 05-loop, heading: "Evidence Expansion"}
-  - {id: adapt-judge, group: adaptation, title: Judgment co-evolution, file: 05-loop, heading: "Judgment Co-Evolution"}
-  - {id: adapt-credit, group: adaptation, title: Credit curricula, file: 05-loop, heading: "Credit Curricula"}
-  - {id: adapt-joint, group: adaptation, title: Joint restructuring, file: 05-loop, heading: "Joint Restructuring"}
-  - {id: adapt-practice, group: adaptation, title: Principles and tests, file: 05-loop, heading: "in Practice"}
-  - {id: adapt-general, group: adaptation, title: Adaptation (general), file: 05-loop}
+  - {id: adapt-judge, group: adaptation, title: Judge calibration and retraining, file: 05-loop, heading: "Judge Calibration"}
+  - {id: adapt-credit, group: adaptation, title: Adaptive reward mapping, file: 05-loop, heading: "Adaptive Reward Mapping"}
+  - {id: adapt-joint, group: adaptation, title: Joint multi-component updates, file: 05-loop, heading: "Joint Multi-Component"}
+  # §5.3, §5.4
+  - {id: adapt-acceptance, group: adaptation, title: Acceptance governance for reward updates, file: 05-loop, heading: "Acceptance Governance"}
+  - {id: adapt-eval, group: adaptation, title: Evaluating co-evolving reward systems, file: 05-loop, heading: "Evaluating"}
+  - {id: adapt-eval, group: adaptation, title: Evaluating co-evolving reward systems, file: 05-loop, heading: "Methodological Criteria"}
+  - {id: adapt-eval, group: adaptation, title: Evaluating co-evolving reward systems, file: 05-loop, heading: "Empirical Evidence"}
+  - {id: monitor-general, group: monitoring, title: Monitoring (general), file: 05-loop, heading: "Monitoring and Fault Localization"}
+  - {id: adapt-general, group: adaptation, title: Co-evolution (general), file: 05-loop}
   # §6
-  - {id: rsi-ladder, group: rsi, title: The autonomy ladder, file: 06-rsi, heading: "Autonomy Ladder"}
-  - {id: rsi-collapse, group: rsi, title: Loop collapse and the verification-generation asymmetry, file: 06-rsi, heading: "Loop Collapse"}
+  - {id: rsi-ladder, group: rsi, title: Reward-level self-improvement and the autonomy ladder, file: 06-rsi, heading: "Autonomy Ladder"}
+  - {id: rsi-self-supply, group: rsi, title: "What self-supply adds: coupling, accumulation, and authority", file: 06-rsi, heading: "What Self-Supply Adds"}
+  - {id: rsi-collapse, group: rsi, title: The verification-generation asymmetry, file: 06-rsi, heading: "Asymmetry Across Components"}
+  - {id: rsi-claims, group: rsi, title: Evaluating claims of self-improvement, file: 06-rsi, heading: "Evaluating Claims"}
   - {id: rsi-anchors, group: rsi, title: External anchors and graded oversight, file: 06-rsi, heading: "What Must Stay Outside"}
   - {id: rsi-general, group: rsi, title: Recursive self-improvement (general), file: 06-rsi}
   # §7, appendix

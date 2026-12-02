@@ -16,6 +16,7 @@ import re
 import sys
 from collections import OrderedDict, defaultdict
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import yaml
 
@@ -30,19 +31,33 @@ def slug(heading: str) -> str:
     return s.replace(" ", "-")
 
 
+def venue_year(p: dict) -> tuple[str, str]:
+    """Display venue (with the year once) and a link taken from a URL-valued venue, if any."""
+    venue, year = str(p.get("venue") or "").strip(), str(p.get("year") or "").strip()
+    url = ""
+    if venue.startswith("http"):
+        url, venue = venue, "Blog"
+    if year and year in venue:
+        return venue, url
+    return " ".join(x for x in (venue, year) if x), url
+
+
 def entry(p: dict) -> str:
-    venue = " ".join(str(x) for x in (p.get("venue"), p.get("year")) if x)
-    parts = [f"- **{p['title']}**"]
+    venue, venue_url = venue_year(p)
+    link = p.get("link") or venue_url
+    line = f"- **{p['title']}**"
     if venue:
-        parts.append(f"*{venue}*")
+        line += f" · *{venue}*"
     links = []
-    if p.get("link"):
-        links.append(f"[[paper]]({p['link']})")
+    if link:
+        links.append(f"[[paper]]({link})")
+    else:  # no landing page in the bibliography: fall back to a title search
+        links.append(f"[[search]](https://scholar.google.com/scholar?q={quote_plus(p['title'])})")
     if p.get("code"):
         links.append(f"[[code]]({p['code']})")
-    line = " · ".join(parts) + (" " + " ".join(links) if links else "")
+    line += " " + " ".join(links)
     if p.get("note"):
-        line += f" — {p['note']}"
+        line += f" <br><sub>{p['note']}</sub>"
     return line
 
 
@@ -76,7 +91,6 @@ def build(papers: list[dict], taxonomy: dict) -> str:
 
     out: list[str] = []
     n_listed = sum(len(v) for v in by_cat.values())
-    out.append(f"*{n_listed + len(extra)} papers. Each one appears once, under the section of the survey that discusses it most specifically.*\n")
 
     # GitHub adds -1, -2, ... to repeated heading anchors, in document order.
     seen: dict[str, int] = {"contents": 1}
@@ -98,6 +112,9 @@ def build(papers: list[dict], taxonomy: dict) -> str:
 
     # Table of contents
     out.append("## Contents\n")
+    out.append(f"**{n_listed + len(extra)} papers**, each listed once, under the section of the survey that discusses it most "
+               "specifically. Within a section, papers are sorted by year (newest first).\n")
+    out.append("<details open>\n<summary><b>Paper list by survey section</b></summary>\n")
     for g in taxonomy["groups"]:
         cats = [c for c in cat_title if cat_group[c] == g["id"] and by_cat.get(c)]
         if not cats:
@@ -109,14 +126,15 @@ def build(papers: list[dict], taxonomy: dict) -> str:
             out.append(f"  - [{cat_title[c]}](#{anchors['c:' + c]}) ({len(by_cat[c])})")
     if extra:
         out.append(f"- [Additional References](#additional-references) ({len(extra)})")
-    out.append("")
+    out.append("\n</details>\n")
 
     for g in taxonomy["groups"]:
         cats = [c for c in cat_title if cat_group[c] == g["id"] and by_cat.get(c)]
         if not cats:
             continue
         out.append(f"## {g['title']}\n")
-        out.append(f"> Survey {g['survey']}\n")
+        blurb = " ".join(str(g.get("blurb", "")).split())
+        out.append(f"> **Survey {g['survey']}**" + (f" · {blurb}" if blurb else "") + "\n")
         if g.get("figure"):
             out.append(figure(g["figure"]))
         for c in cats:
@@ -129,8 +147,9 @@ def build(papers: list[dict], taxonomy: dict) -> str:
     if extra:
         out.append("## Additional References\n")
         out.append("Papers in the survey's bibliography that are not tied to a single section.\n")
+        out.append(f"<details>\n<summary>Show {len(extra)} papers</summary>\n")
         out.extend(entry(p) for p in sorted(extra, key=sort_key))
-        out.append("")
+        out.append("\n</details>\n")
     return "\n".join(out).rstrip() + "\n"
 
 
