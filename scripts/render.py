@@ -47,15 +47,15 @@ def entry(p: dict) -> str:
     link = p.get("link") or venue_url
     line = f"- **{p['title']}**"
     if venue:
-        line += f" · *{venue}*"
+        line += f" · `{venue}`"
     links = []
     if link:
-        links.append(f"[[paper]]({link})")
+        links.append(f"[Paper]({link})")
     else:  # no landing page in the bibliography: fall back to a title search
-        links.append(f"[[search]](https://scholar.google.com/scholar?q={quote_plus(p['title'])})")
+        links.append(f"[Search](https://scholar.google.com/scholar?q={quote_plus(p['title'])})")
     if p.get("code"):
-        links.append(f"[[code]]({p['code']})")
-    line += " " + " ".join(links)
+        links.append(f"[Code]({p['code']})")
+    line += " · " + " · ".join(links)
     if p.get("note"):
         line += f" <br><sub>{p['note']}</sub>"
     return line
@@ -68,9 +68,10 @@ def sort_key(p: dict):
 
 def figure(f: dict) -> str:
     """An optional group figure from taxonomy.yaml: {src, alt, caption}."""
-    html = f'<p align="center">\n  <img src="{f['src']}" width="90%" alt="{f['alt']}"/>\n</p>\n'
+    html = f'<p align="center">\n  <img src="{f["src"]}" width="92%" alt="{f["alt"]}"/>\n</p>\n'
     if f.get("caption"):
-        html += f"\n*{f['caption'].strip()}*\n"
+        cap = " ".join(str(f["caption"]).split())
+        html += f"\n<p align=\"center\"><sub><i>{cap}</i></sub></p>\n"
     return html
 
 
@@ -110,23 +111,26 @@ def build(papers: list[dict], taxonomy: dict) -> str:
                 for c in cats:
                     anchor("c", c, cat_title[c])
 
-    # Table of contents
+    # Table of contents (compact survey navigation table)
     out.append("## Contents\n")
-    out.append(f"**{n_listed + len(extra)} papers**, each listed once, under the section of the survey that discusses it most "
-               "specifically. Within a section, papers are sorted by year (newest first).\n")
-    out.append("<details open>\n<summary><b>Paper list by survey section</b></summary>\n")
+    out.append(f"**{n_listed + len(extra)} papers**, each listed once under the survey section that discusses it most "
+               "specifically (sorted newest first within each section).\n")
+    out.append("| Survey | Section | Subtopics | Papers |")
+    out.append("|:--:|:--|:--|--:|")
     for g in taxonomy["groups"]:
         cats = [c for c in cat_title if cat_group[c] == g["id"] and by_cat.get(c)]
         if not cats:
             continue
-        gh = f"{g['title']}"
         n = sum(len(by_cat[c]) for c in cats)
-        out.append(f"- [{gh}](#{anchors['g:' + g['id']]}) ({n})")
-        for c in cats if len(cats) > 1 else []:
-            out.append(f"  - [{cat_title[c]}](#{anchors['c:' + c]}) ({len(by_cat[c])})")
+        sec_link = f"[**{g['title']}**](#{anchors['g:' + g['id']]})"
+        if len(cats) > 1:
+            sub = " · ".join(f"[{cat_title[c]}](#{anchors['c:' + c]}) ({len(by_cat[c])})" for c in cats)
+        else:
+            sub = "—"
+        out.append(f"| `{g['survey']}` | {sec_link} | {sub} | {n} |")
     if extra:
-        out.append(f"- [Additional References](#additional-references) ({len(extra)})")
-    out.append("\n</details>\n")
+        out.append(f"| — | [**Additional References**](#additional-references) | Uncited bibliography entries | {len(extra)} |")
+    out.append("")
 
     for g in taxonomy["groups"]:
         cats = [c for c in cat_title if cat_group[c] == g["id"] and by_cat.get(c)]
@@ -142,7 +146,7 @@ def build(papers: list[dict], taxonomy: dict) -> str:
                 out.append(f"### {cat_title[c]}\n")
             out.extend(entry(p) for p in sorted(by_cat[c], key=sort_key))
             out.append("")
-        out.append("<p align=\"right\"><a href=\"#contents\">back to top</a></p>\n")
+        out.append('<p align="right"><a href="#contents">↑ Back to top</a></p>\n')
 
     if extra:
         out.append("## Additional References\n")

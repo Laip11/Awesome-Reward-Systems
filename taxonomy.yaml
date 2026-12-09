@@ -16,17 +16,17 @@ groups:
     title: Background and Related Surveys
     survey: "§1"
     blurb: >-
-      Surveys of reward models, LLM judges, rubrics, process rewards, reward hacking, and self-evolving agents. Most treat the reward as a single scorer, or begin where feedback is already self-supplied.
+      Surveys of reward models, LLM judges, rubrics, credit assignment, reward hacking, agentic RL, and self-evolving agents. Across 18 related reviews, evidence is never central and none treats all four components or reward–agent co-evolution together.
   - id: framework
     title: Framework and Requirements
     survey: "§2"
     blurb: >-
-      How an agent interacts, the implicit objective its reward stands in for, and the consumers that use the reward: RL, reward-ranked fine-tuning, and prompt, skill, and artifact evolution.
+      How an agent interacts, the implicit objective its reward stands in for, signal requirements (fidelity, discriminability, consistency), the four-component reward system, and the anchored adaptive outer loop.
   - id: specification
     title: "Specification (S): What Counts as Success"
-    survey: "§3.2"
+    survey: "§3.2, App. D"
     blurb: >-
-      Turning the intended objective into criteria an evaluator can apply: exact checks, rubrics, preferences, or simulated users. Each form trades reach against auditability.
+      Turning the intended objective into checkable criteria: explicit checks, rubrics and checklists, preferences, or simulated users. Each form trades reach against auditability.
   - id: evidence
     title: "Evidence (E): What the Judge Gets to See"
     survey: "§3.3"
@@ -61,20 +61,20 @@ groups:
     title: Co-evolution and Anchored Adaptation
     survey: "§5.2–5.4"
     blurb: >-
-      Revising specification, evidence, judgment, and reward mapping during training, and deciding which revisions to accept. Across 27 adaptive methods, revisions concentrate on specification and judgment, rarely touch evidence, and are mostly accepted without an independent test.
+      Revising specification, evidence, judgment, and reward mapping during training, and governing which revisions to accept. Across 27 adaptive pipelines, 19 target specification or judgment, only 1 primarily expands evidence, and 20 update without an online acceptance gate.
     figure:
       src: figures/coevolution-illustration.jpg
       alt: Co-evolution of the policy and the reward system over three rounds, with a fixed anchor
       caption: >-
-        Co-evolution under anchored adaptation. Over rounds of the outer loop the reward system is
-        revised alongside the policy: the specification sharpens, evidence and judgment become finer, and reward
-        mapping moves to finer units. The anchor does not move: it supplies the monitoring reference and the acceptance
-        evidence, so the reward follows the policy without drifting with it.
+        Anchored co-evolution of the agent and its reward system across optimization rounds. As the agent advances
+        from π₀ to π₂ toward the true goal, specification, evidence, judgment, and reward mapping upgrade together
+        from R₀ to R₂ to keep pace with shifting behavior, while remaining tethered to a fixed external anchor
+        outside the optimization loop.
   - id: rsi
     title: Recursive Self-Improvement
     survey: "§6"
     blurb: >-
-      When the agent supplies its own checks, verdicts, and reward updates, reward errors couple with the policy, compound across iterations, and fall within its own authority. What must stay outside the loop.
+      When the agent supplies its own checks, verdicts, and update procedures, reward errors couple with the policy, accumulate across versions, and fall under its own authority. Monitoring references, acceptance evidence, and modification authority must stay outside the loop.
     figure:
       src: figures/rsi-illustration.jpg
       alt: Unanchored versus anchored self-improvement of an agent that supplies its own reward
@@ -86,12 +86,12 @@ groups:
     title: Benchmarks for Reward Systems
     survey: "App. B"
     blurb: >-
-      Benchmarks and audits organized by the component they evaluate: agent-benchmark checks, reward-hacking propensity, evidence, reward models, judges, process rewards, and user simulators.
+      35 benchmark and audit suites organized by the component they evaluate: specification and exploit propensity (12), evidence (2), judgment (18), reward mapping (2), and outer-loop monitoring (1).
   - id: outlook
     title: Open Challenges
     survey: "§7"
     blurb: >-
-      Four open challenges, all about sustaining external anchors at a cost that learning can justify.
+      Four open challenges spanning verifiable evidence in mutable environments, diagnosability and causal attribution, sustaining external anchors, and system-level economics and scaling laws.
 
 categories:
   # §1
@@ -107,6 +107,8 @@ categories:
   - {id: spec-comparative, group: specification, title: Comparative specifications (preferences), file: 03a-specification, heading: "Comparative"}
   - {id: spec-interactive, group: specification, title: Interactive specifications (simulated users), file: 03a-specification, heading: "Interactive"}
   - {id: spec-general, group: specification, title: Specification (general), file: 03a-specification}
+  # Appendix D catalogs static rubric synthesis methods (§3.2)
+  - {id: spec-rubric, group: specification, title: Rubrics and criteria, file: D-rubrics}
   # §3.2
   - {id: evidence-sources, group: evidence, title: Evidence sources, file: 03b-evidence, heading: "Sources"}
   - {id: evidence-access, group: evidence, title: Access modes (passive to active probing), file: 03b-evidence, heading: "Access Modes"}
@@ -133,12 +135,11 @@ categories:
   - {id: hack-credit, group: failure, title: "Reward-mapping exploits (rewarding the wrong units)", file: 04-failure, heading: "Rewarding the Wrong Units"}
   - {id: hack-general, group: failure, title: Reward hacking (general), file: 04-failure, heading: "Reward Hacking, Component"}
   - {id: seams, group: failure, title: Failures at the seams, file: 04-failure, heading: "Seams"}
-  - {id: agent-risks, group: failure, title: Risks specific to agents, file: 04-failure, heading: "Risks Specific to Agents"}
   - {id: defenses, group: failure, title: Static defenses, file: 04-failure, heading: "Static Defenses"}
   - {id: failure-general, group: failure, title: Failure (general), file: 04-failure}
   # §5.1
-  - {id: monitor-health, group: monitoring, title: Runtime health indicators, file: 05-loop, heading: "Health Indicators"}
-  - {id: monitor-localization, group: monitoring, title: Component-level fault localization, file: 05-loop, heading: "Fault Localization"}
+  - {id: monitor-health, group: monitoring, title: Runtime health indicators, file: 05-loop, heading: "Tiered Runtime Health Monitoring"}
+  - {id: monitor-localization, group: monitoring, title: Component-level fault localization, file: 05-loop, heading: "Component-Level Fault Localization"}
   - {id: monitor-triggers, group: monitoring, title: Update triggers and conservative interventions, file: 05-loop, heading: "Update Triggers"}
   # Appendix C collects the health indicators of §5.1 by requirement
   - {id: monitor-health, group: monitoring, title: Runtime health indicators, file: C-signals}
