@@ -180,14 +180,19 @@ def heading_text(tex: str, start: int) -> str:
 def citations_by_location(section_file: Path, survey: Path) -> list[tuple[str, str]]:
     """Return (cite key, innermost heading) for each citation in the file."""
     tex = expand_inputs(strip_comments(section_file.read_text(encoding="utf-8")), survey)
+    bench_spans = [
+        (m.start(), m.end())
+        for m in re.finditer(r"\\begin\{table\*?\}(?:(?!\\begin\{table).)*?\\label\{tab:component-benchmarks\}.*?\\end\{table\*?\}", tex, re.S)
+    ]
     events: list[tuple[int, str, object]] = []
     for m in HEAD_RE.finditer(tex):
         if m.group(1) in LEVELS:
             events.append((m.start(), "head", (LEVELS[m.group(1)], heading_text(tex, m.end() - 1))))
     for m in CITE_RE.finditer(tex):
+        in_bench = any(s <= m.start() < e for s, e in bench_spans)
         for key in m.group(1).split(","):
             if key.strip():
-                events.append((m.start(), "cite", key.strip()))
+                events.append((m.start(), "cite", (key.strip(), in_bench)))
     events.sort(key=lambda e: e[0])
     path: list[str] = ["", "", ""]
     out = []
@@ -198,8 +203,9 @@ def citations_by_location(section_file: Path, survey: Path) -> list[tuple[str, s
             for deeper in range(level + 1, 3):
                 path[deeper] = ""
         else:
-            innermost = next((h for h in reversed(path) if h), "")
-            out.append((payload, innermost))
+            key, in_bench = payload
+            innermost = "Component Benchmarks" if in_bench else next((h for h in reversed(path) if h), "")
+            out.append((key, innermost))
     return out
 
 
